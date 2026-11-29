@@ -31,9 +31,9 @@ export default function App() {
         return;
       }
       const updatedEvent = await res.json();
-      const existing = events.find((e) => e.id === updatedEvent.id);
-      existing.attendees = updatedEvent.attendees;
-      setEvents(events);
+      setEvents(prev => prev.map(event => event.id ===  updatedEvent.id ? { ...event, attendees:updatedEvent.attendees}
+        : event
+      ));
     } catch (err) {
       setError('RSVP failed.');
     }
